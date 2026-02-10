@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutLink Pro - Camisas Oficiais de Futebol</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #d32f2f;
+            --accent: #ff9800;
+            --dark: #0a0a23;
+            --light: #f5f5f5;
+            --success: #4caf50;
+            --whatsapp: #25d366;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a23 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HEADER COM DADOS DO REVENDEDOR */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #283593);
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .store-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-container {
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 2rem;
+            color: var(--primary);
+            border: 3px solid var(--accent);
+        }
+
+        .seller-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .seller-tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .specialty-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .specialty-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* STATS DO REVENDEDOR */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.2rem;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CATEGORIAS DE CAMISAS */
+        .categories {
+            padding: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .category-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .category-count {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* BOTÕES DE AÇÃO PRINCIPAIS */
+        .action-buttons {
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp:hover {
+            background: #128c7e;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-catalog {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-catalog:hover {
+            background: #283593;
+            transform: translateY(-3px);
+        }
+
+        .btn-new-arrivals {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-new-arrivals:hover {
+            background: #b71c1c;
+            transform: translateY(-3px);
+        }
+
+        /* DESTAQUES DO MÊS */
+        .highlights {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .highlights-slider {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) transparent;
+        }
+
+        .highlight-card {
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .jersey-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #1a237e, #283593);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jersey-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .jersey-name {
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .jersey-price {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .jersey-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .jersey-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .jersey-btn:hover {
+            background: var(--primary);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.5rem;
+        }
+
+        /* MODAL DE DETALHES */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border-radius: 15px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--accent);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), #283593);
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ANIMAÇÕES */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="store-badge">🏆 REVENDEDOR OFICIAL</div>
+            
+            <div class="logo-container">
+                <div class="logo">
+                    ⚽
+                </div>
+            </div>
+            
+            <h1 class="seller-name">FUT STORE BR</h1>
+            <p class="seller-tagline">Camisas oficiais dos principais clubes e seleções</p>
+            
+            <div class="specialty-badges">
+                <div class="specialty-badge">🏁 ENVIO EM 24H</div>
+                <div class="specialty-badge">✅ 100% ORIGINAL</div>
+                <div class="specialty-badge">⭐ MELHOR PREÇO</div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-value">428</div>
+                <div class="stat-label">Camisas Vendidas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">4.9</div>
+                <div class="stat-label">Avaliação</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">48H</div>
+                <div class="stat-label">Entrega</div>
+            </div>
+        </div>
+
+        <!-- CATEGORIAS -->
+        <div class="categories">
+            <h2 class="section-title"><i class="fas fa-tags"></i> CATEGORIAS</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="showCategory('clubes-brasileiros')">
+                    <div class="category-icon">🇧🇷</div>
+                    <div class="category-name">Clubes Brasileiros</div>
+                    <div class="category-count">12 times disponíveis</div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('selecoes')">
+                    <div class="category-icon">🌍</div>
+                    <div class="category-name">Seleções</div>
+                    <div class="category-count">15 seleções</div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('europeus')">
+                    <div class="category-icon">🇪🇺</div>
+                    <div class="category-name">Clubes Europeus</div>
+                    <div class="category-count">20 times tops</div>
+                </div>
+                
+                <div class="category-card" onclick="showCategory('retro')">
+                    <div class="category-icon">🕰️</div>
+                    <div class="category-name">Camisas Retro</div>
+                    <div class="category-count">Edições especiais</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTÕES DE AÇÃO -->
+        <div class="action-buttons">
+            <a href="https://wa.me/5511999999999?text=Olá! Gostaria de informações sobre camisas de futebol" 
+               target="_blank" class="btn btn-whatsapp pulse">
+                <i class="fab fa-whatsapp"></i> FALAR NO WHATSAPP
+            </a>
+            
+            <button class="btn btn-catalog" onclick="showCatalog()">
+                <i class="fas fa-images"></i> VER CATÁLOGO COMPLETO
+            </button>
+            
+            <button class="btn btn-new-arrivals" onclick="showNewArrivals()">
+                <i class="fas fa-star"></i> NOVIDADES E LANÇAMENTOS
+            </button>
+        </div>
+
+        <!-- DESTAQUES -->
+        <div class="highlights">
+            <h2 class="section-title"><i class="fas fa-fire"></i> DESTAQUES DO MÊS</h2>
+            
+            <div class="highlights-slider">
+                <div class="highlight-card">
+                    <div class="jersey-image" style="background: linear-gradient(45deg, #f7e017, #000);">
+                        <div class="jersey-badge">🔥</div>
+                        🇧🇷
+                    </div>
+                    <div class="jersey-name">Brasil 2024 Home</div>
+                    <div class="jersey-price">R$ 349,90</div>
+                    <div class="jersey-actions">
+                        <button class="jersey-btn" onclick="whatsappMessage('Brasil 2024 Home - R$ 349,90')">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </button>
+                        <button class="jersey-btn" onclick="showDetails('brasil-2024')">
+                            <i class="fas fa-info"></i> Detalhes
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="jersey-image" style="background: linear-gradient(45deg, #a50044, #004d98);">
+                        <div class="jersey-badge">⭐</div>
+                        🇦🇷
+                    </div>
+                    <div class="jersey-name">Argentina 3 Estrelas</div>
+                    <div class="jersey-price">R$ 399,90</div>
+                    <div class="jersey-actions">
+                        <button class="jersey-btn" onclick="whatsappMessage('Argentina 3 Estrelas - R$ 399,90')">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </button>
+                        <button class="jersey-btn" onclick="showDetails('argentina-3-estrelas')">
+                            <i class="fas fa-info"></i> Detalhes
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="highlight-card">
+                    <div class="jersey-image" style="background: linear-gradient(45deg, #d00027, #0d2d62);">
+                        <div class="jersey-badge">🏆</div>
+                        🦅
+                    </div>
+                    <div class="jersey-name">Flamengo 2024</div>
+                    <div class="jersey-price">R$ 299,90</div>
+                    <div class="jersey-actions">
+                        <button class="jersey-btn" onclick="whatsappMessage('Flamengo 2024 - R$ 299,90')">
+                            <i class="fab fa-whatsapp"></i> Pedir
+                        </button>
+                        <button class="jersey-btn" onclick="showDetails('flamengo-2024')">
+                            <i class="fas fa-info"></i> Detalhes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="showModal('terms')">Termos</a>
+                <a href="#" class="footer-link" onclick="showModal('shipping')">Entrega</a>
+                <a href="#" class="footer-link" onclick="showModal('payment')">Pagamento</a>
+            </div>
+            
+            <div class="copyright">
+                FutLink Pro © 2024 - Sistema de Vendas para Revendedores
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALHES -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Detalhes da Camisa</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody" style="padding: 1.5rem;">
+                <!-- Conteúdo dinâmico -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DADOS DAS CAMISAS
+        const jerseyDatabase = {
+            'brasil-2024': {
+                title: 'Brasil Home 2024',
+                price: 'R$ 349,90',
+                description: 'Camisa oficial da Seleção Brasileira 2024, edição especial com tecnologia Dri-FIT. Material 100% poliéster reciclado.',
+                sizes: ['P', 'M', 'G', 'GG'],
+                availability: 'Em estoque',
+                delivery: '24-48h'
+            },
+            'argentina-3-estrelas': {
+                title: 'Argentina 3 Estrelas 2024',
+                price: 'R$ 399,90',
+                description: 'Camisa oficial comemorativa do tricampeonato mundial. Edição limitada com detalhes em dourado.',
+                sizes: ['P', 'M', 'G'],
+                availability: 'Últimas unidades',
+                delivery: '48-72h'
+            },
+            'flamengo-2024': {
+                title: 'Flamengo Home 2024',
+                price: 'R$ 299,90',
+                description: 'Camisa oficial do Flamengo temporada 2024. Tecnologia AEROREADY para maior conforto.',
+                sizes: ['P', 'M', 'G', 'GG', 'XG'],
+                availability: 'Em estoque',
+                delivery: '24h'
+            }
+        };
+
+        // FUNÇÕES PRINCIPAIS
+        function whatsappMessage(product) {
+            const phone = '5511999999999'; // TROCAR PELO NÚMERO REAL
+            const message = `Olá! Tenho interesse na camisa: ${product}. Pode me informar mais detalhes?`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function showDetails(jerseyId) {
+            const jersey = jerseyDatabase[jerseyId];
+            if (!jersey) return;
+            
+            document.getElementById('modalTitle').textContent = jersey.title;
+            document.getElementById('modalBody').innerHTML = `
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="font-size: 1.5rem; color: var(--accent); font-weight: 700; margin-bottom: 0.5rem;">
+                        ${jersey.price}
+                    </div>
+                    <p style="margin-bottom: 1rem; line-height: 1.6;">${jersey.description}</p>
+                    
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                        <strong style="display: block; margin-bottom: 0.5rem;">📏 Tamanhos disponíveis:</strong>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            ${jersey.sizes.map(size => `<span style="padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.1); border-radius: 5px;">${size}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(0, 255, 0, 0.1); padding: 0.8rem; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 0.8rem; opacity: 0.8;">Disponibilidade</div>
+                            <div style="font-weight: 700; color: #4caf50;">${jersey.availability}</div>
+                        </div>
+                        <div style="background: rgba(255, 152, 0, 0.1); padding: 0.8rem; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 0.8rem; opacity: 0.8;">Entrega</div>
+                            <div style="font-weight: 700; color: var(--accent);">${jersey.delivery}</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="whatsappMessage('${jersey.title} - ${jersey.price}')" 
+                            style="width: 100%; padding: 1rem; background: var(--whatsapp); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.8rem;">
+                        <i class="fab fa-whatsapp"></i> COMPRAR AGORA
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function showCategory(category) {
+            const categoryNames = {
+                'clubes-brasileiros': 'Clubes Brasileiros',
+                'selecoes': 'Seleções',
+                'europeus': 'Clubes Europeus',
+                'retro': 'Camisas Retro'
+            };
+            
+            document.getElementById('modalTitle').textContent = categoryNames[category] || 'Categoria';
+            document.getElementById('modalBody').innerHTML = `
+                <div style="text-align: center; padding: 2rem 0;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">
+                        ${category === 'clubes-brasileiros' ? '🇧🇷' : 
+                          category === 'selecoes' ? '🌍' :
+                          category === 'europeus' ? '🇪🇺' : '🕰️'}
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">${categoryNames[category]}</h3>
+                    <p style="margin-bottom: 2rem; opacity: 0.8;">
+                        Envie uma mensagem no WhatsApp para ver todos os modelos disponíveis desta categoria!
+                    </p>
+                    <button onclick="whatsappMessage('Gostaria de ver opções de ${categoryNames[category]}')" 
+                            style="padding: 1rem 2rem; background: var(--whatsapp); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer;">
+                        <i class="fab fa-whatsapp"></i> VER MODELOS NO WHATSAPP
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function showCatalog() {
+            document.getElementById('modalTitle').textContent = 'Catálogo Completo';
+            document.getElementById('modalBody').innerHTML = `
+                <div style="padding: 1rem 0;">
+                    <p style="margin-bottom: 1.5rem; text-align: center;">
+                        Nosso catálogo completo está disponível no WhatsApp!<br>
+                        Envie uma mensagem para receber todas as opções.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                        <div style="background: rgba(26, 35, 126, 0.2); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🇧🇷</div>
+                            <div style="font-weight: 600;">Clubes BR</div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">12 times</div>
+                        </div>
+                        <div style="background: rgba(211, 47, 47, 0.2); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌍</div>
+                            <div style="font-weight: 600;">Seleções</div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">15 países</div>
+                        </div>
+                        <div style="background: rgba(255, 152, 0, 0.2); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🇪🇺</div>
+                            <div style="font-weight: 600;">Europeus</div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">20 times</div>
+                        </div>
+                        <div style="background: rgba(76, 175, 80, 0.2); padding: 1rem; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🕰️</div>
+                            <div style="font-weight: 600;">Retro</div>
+                            <div style="font-size: 0.8rem; opacity: 0.8;">Edições especiais</div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="whatsappMessage('Gostaria de receber o catálogo completo de camisas')" 
+                            style="width: 100%; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.8rem;">
+                        <i class="fab fa-whatsapp"></i> RECEBER CATÁLOGO COMPLETO
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function showNewArrivals() {
+            document.getElementById('modalTitle').textContent = 'Novidades e Lançamentos';
+            document.getElementById('modalBody').innerHTML = `
+                <div style="padding: 1rem 0;">
+                    <p style="margin-bottom: 1.5rem; text-align: center; color: var(--accent); font-weight: 600;">
+                        🆕 LANÇAMENTOS DA SEMANA 🆕
+                    </p>
+                    
+                    <div style="background: rgba(255, 152, 0, 0.1); padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">🔥</div>
+                            <div>
+                                <div style="font-weight: 700;">Brasil Away 2024</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">Segundo uniforme da seleção</div>
+                            </div>
+                        </div>
+                        <button onclick="whatsappMessage('Brasil Away 2024')" 
+                                style="width: 100%; padding: 0.8rem; background: rgba(255, 152, 0, 0.3); border: 1px solid var(--accent); color: white; border-radius: 8px; cursor: pointer;">
+                            Pedir no WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div style="background: rgba(26, 35, 126, 0.1); padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">⭐</div>
+                            <div>
+                                <div style="font-weight: 700;">Real Madrid 2024/25</div>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">Nova temporada Champions</div>
+                            </div>
+                        </div>
+                        <button onclick="whatsappMessage('Real Madrid 2024/25')" 
+                                style="width: 100%; padding: 0.8rem; background: rgba(26, 35, 126, 0.3); border: 1px solid var(--primary); color: white; border-radius: 8px; cursor: pointer;">
+                            Pedir no WhatsApp
+                        </button>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            Quer ser avisado dos próximos lançamentos?
+                        </p>
+                        <button onclick="whatsappMessage('Quero ser avisado dos próximos lançamentos de camisas')" 
+                                style="padding: 1rem 2rem; background: var(--secondary); color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+                            <i class="fas fa-bell"></i> LISTA DE ESPERA
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function showModal(type) {
+            const titles = {
+                'terms': 'Termos e Condições',
+                'shipping': 'Política de Entrega',
+                'payment': 'Formas de Pagamento'
+            };
+            
+            const contents = {
+                'terms': '<p>1. Todos os produtos são 100% originais<br>2. Prazo de troca: 7 dias<br>3. Imagens meramente ilustrativas</p>',
+                'shipping': '<p>• São Paulo: 24h<br>• Outras capitais: 48-72h<br>• Interior: 3-5 dias úteis<br>• Frete grátis acima de R$ 500</p>',
+                'payment': '<p>• Pix: 5% off<br>• Cartão: até 6x<br>• Boleto: à vista</p>'
+            };
+            
+            document.getElementById('modalTitle').textContent = titles[type] || 'Informações';
+            document.getElementById('modalBody').innerHTML = contents[type] || '';
+            document.getElementById('detailsModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+
+        // FECHAR MODAL AO CLICAR FORA
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailsModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+
+        // ANIMAÇÃO DE CONTADOR
+        function animateCounter(elementId, target, duration = 2000) {
+            const element = document.querySelector(`#${elementId}`);
+            if (!element) return;
+            
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // INICIALIZAÇÃO
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animar contadores
+            setTimeout(() => {
+                animateCounter('statValue1', 428);
+                animateCounter('statValue2', 4.9);
+            }, 1000);
+            
+            // Atualizar horário de atendimento
+            const hour = new Date().getHours();
+            const isOpen = hour >= 9 && hour < 21;
+            if (isOpen) {
+                document.querySelector('.store-badge').innerHTML = '⏰ ABERTO AGORA';
+                document.querySelector('.store-badge').style.background = 'var(--success)';
+            }
+        });
+    </script>
+</body>
+</html>
